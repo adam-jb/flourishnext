@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rethinking Healthcare from Scratch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,58 +15,65 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #1a1a2e;
-            background: #fafafa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #1e293b;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ef 25%, #c7d2e4 50%, #dce4f0 75%, #f1f5f9 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .container {
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto;
-            padding: 60px 24px;
+            padding: 80px 32px;
         }
 
         header {
-            margin-bottom: 48px;
+            margin-bottom: 56px;
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             color: #0f172a;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
         }
 
         .subtitle {
-            font-size: 1.1rem;
+            font-size: 1.125rem;
             color: #64748b;
+            font-weight: 400;
         }
 
         section {
-            margin-bottom: 40px;
+            margin-bottom: 48px;
         }
 
         h2 {
-            font-size: 1.1rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            color: #334155;
-            margin-bottom: 12px;
+            color: #94a3b8;
+            margin-bottom: 16px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.1em;
         }
 
         p {
-            font-size: 1.05rem;
+            font-size: 1.0625rem;
             color: #475569;
             margin-bottom: 16px;
         }
 
         .highlight {
             background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-            border-left: 4px solid #0284c7;
+            border-left: 3px solid #0ea5e9;
             padding: 20px 24px;
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 12px 12px 0;
             margin: 24px 0;
         }
 
@@ -75,66 +85,99 @@
 
         .question-box {
             background: #fff;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px;
             margin: 32px 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         .question-box h3 {
-            font-size: 1rem;
+            font-size: 0.875rem;
             color: #64748b;
             margin-bottom: 8px;
+            font-weight: 500;
         }
 
         .question-box p {
-            font-size: 1.15rem;
+            font-size: 1.125rem;
             font-weight: 500;
             color: #0f172a;
             margin: 0;
         }
 
         .signup-section {
-            background: #fff;
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            margin-top: 48px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04),
+                        0 4px 12px rgba(0, 0, 0, 0.04);
+            margin-top: 56px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #64748b 0%, #94a3b8 50%, #64748b 100%);
+            opacity: 0.4;
         }
 
         .signup-section h2 {
             text-transform: none;
-            font-size: 1.3rem;
-            letter-spacing: 0;
+            font-size: 1.375rem;
+            letter-spacing: -0.01em;
             margin-bottom: 8px;
+            color: #0f172a;
+            font-weight: 600;
         }
 
         .signup-section p {
-            font-size: 0.95rem;
-            margin-bottom: 20px;
+            font-size: 0.9375rem;
+            margin-bottom: 24px;
+            color: #64748b;
         }
 
         form {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         input[type="email"],
         textarea {
             width: 100%;
-            padding: 14px 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9375rem;
             font-family: inherit;
-            transition: border-color 0.2s;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        input[type="email"]:hover,
+        textarea:hover {
+            border-color: #cbd5e1;
         }
 
         input[type="email"]:focus,
         textarea:focus {
             outline: none;
-            border-color: #0284c7;
+            border-color: #0ea5e9;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        input[type="email"]::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
         }
 
         textarea {
@@ -143,55 +186,84 @@
         }
 
         button {
-            background: #0284c7;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
             color: white;
             border: none;
-            padding: 14px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s ease;
+            margin-top: 4px;
         }
 
         button:hover {
-            background: #0369a1;
+            background: linear-gradient(135deg, #334155 0%, #475569 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(51, 65, 85, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
         }
 
         .about {
             border-top: 1px solid #e2e8f0;
-            padding-top: 32px;
-            margin-top: 48px;
+            padding-top: 40px;
+            margin-top: 56px;
+        }
+
+        .about h2 {
+            color: #94a3b8;
         }
 
         .about p {
-            font-size: 0.95rem;
+            font-size: 0.9375rem;
             color: #64748b;
+            line-height: 1.75;
+        }
+
+        .about a {
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #cbd5e1;
+            transition: border-color 0.2s ease;
+        }
+
+        .about a:hover {
+            border-color: #0f172a;
         }
 
         footer {
-            margin-top: 48px;
+            margin-top: 56px;
             padding-top: 24px;
             border-top: 1px solid #e2e8f0;
             text-align: center;
         }
 
         footer p {
-            font-size: 0.85rem;
+            font-size: 0.8125rem;
             color: #94a3b8;
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 640px) {
             .container {
-                padding: 40px 20px;
+                padding: 48px 24px;
             }
 
             h1 {
-                font-size: 1.8rem;
+                font-size: 2rem;
             }
 
             .signup-section {
-                padding: 24px;
+                padding: 28px;
+                border-radius: 16px;
+            }
+
+            button {
+                width: 100%;
             }
         }
     </style>
@@ -200,24 +272,27 @@
     <div class="container">
         <header>
             <h1>Rethinking Healthcare from Scratch</h1>
-            <p class="subtitle">Exploring ideas to make healthcare radically cheaper and better</p>
+            <p class="subtitle">We can make healthcare radically cheaper and better</p>
         </header>
 
         <section>
             <h2>The Problem</h2>
-            <p>Healthcare is complicated. AI and tech can improve it a lot. But integrating AI and tech into the current system is messy.</p>
+            <p>Healthcare is complicated. AI and tech can improve it a lot. But integrating AI and tech into the current system is messy. Even if you can sort the technical integration, the really hard bit is the change management: using the new tech to it's full, which requires a change in daily working.</p>
         </section>
 
         <section>
             <h2>The Idea</h2>
-            <p>Let's make a new healthcare provider, with exceptional systems harnessing tech from day one, without compromising the human touch. SpaceX for healthcare, dare we say?</p>
-
+            <p>Let's make a new healthcare provider, with exceptional systems harnessing tech from day one, without compromising the human touch. Build the processes around the tech, AI, physical space and medical professionals from the start. 
+            </p>
+                <p> We'll leverage AI to the maximum, increasingly so as it improves, leading to a medical service which can improve at the rate AI develops at (so, fast!) </p>
+                
+                    <p>We'll recruit people who are excited to work in this new way to reduce the change management problem. SpaceX for healthcare, dare we say?</p>
         </section>
 
 
         <section class="signup-section">
             <h2>Get involved</h2>
-            <p>I would love to hear from people who care about fixing healthcare... perhaps you! If you'd like to get in touch, please fill out the form below.</p>
+            <p>There's so much to collaborate on. I'd love to hear your thoughts on how we can make this future a reality /p>
 
             <form action="https://api.web3forms.com/submit" method="POST">
                 <!-- Replace YOUR_ACCESS_KEY with your Web3Forms access key -->
@@ -232,9 +307,10 @@
         </section>
 
         <section class="about">
-            <h2>About Me</h2>
+            <h2>About the Founder</h2>
             <p>Hi! I'm Adam :)</p>
             <p>I'm a tech founder who spent over a decade in the civil service, trying to make the world better from inside government. Now I'm seeing if I can do it as a founder.</p>
+            <p>What makes us different from other healthcare startups? A track record in delivering exceptional software to make the public sector work better, across transport, finance, energy and social care.</p>
             <p>Naturally, you can find me on <a href="https://www.linkedin.com/in/adam-bricknell-b25462144/">LinkedIn</a>.</p>
         </section>
 
