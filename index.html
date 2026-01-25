@@ -248,6 +248,97 @@
             color: #94a3b8;
         }
 
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s ease;
+            margin-bottom: -1px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: #0f172a;
+            background: none;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .tab-btn.active {
+            color: #0f172a;
+            border-bottom: 2px solid #0f172a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Getting Started Section */
+        .getting-started h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+            margin-top: 32px;
+        }
+
+        .getting-started h3:first-child {
+            margin-top: 0;
+        }
+
+        .getting-started ol {
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .getting-started li {
+            font-size: 1.0625rem;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .getting-started ul {
+            padding-left: 24px;
+            margin-bottom: 24px;
+        }
+
+        .getting-started ul li {
+            list-style-type: disc;
+        }
+
+        .candidates-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left: 3px solid #22c55e;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+
+        .candidates-box p {
+            margin: 0;
+            color: #166534;
+            font-weight: 500;
+        }
+
         @media (max-width: 640px) {
             .container {
                 padding: 48px 24px;
@@ -262,8 +353,17 @@
                 border-radius: 16px;
             }
 
-            button {
+            button[type="submit"] {
                 width: 100%;
+            }
+
+            .tab-nav {
+                gap: 4px;
+            }
+
+            .tab-btn {
+                padding: 10px 14px;
+                font-size: 0.875rem;
             }
         }
     </style>
@@ -275,45 +375,101 @@
             <p class="subtitle">We can make healthcare radically cheaper and better</p>
         </header>
 
-        <section>
-            <h2>The Problem</h2>
-            <p>Healthcare is complicated. AI and tech can improve it a lot. But integrating AI and tech into the current system is messy. Even if you can sort the technical integration, the really hard bit is the change management: using the new tech to it's full, which requires a change in daily working.</p>
-        </section>
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="getting-started">How might we get started?</button>
+            <button class="tab-btn" data-tab="about">About the Founder</button>
+        </nav>
 
-        <section>
-            <h2>The Idea</h2>
-            <p>Let's make a new healthcare provider, with exceptional systems harnessing tech from day one, without compromising the human touch. Build the processes around the tech, AI, physical space and medical professionals from the start. 
-            </p>
-                <p> We'll leverage AI to the maximum, increasingly so as it improves, leading to a medical service which can improve at the rate AI develops at (so, fast!) </p>
-                
-                    <p>We'll recruit people who are excited to work in this new way to reduce the change management problem. SpaceX for healthcare, dare we say?</p>
-        </section>
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <section>
+                <p>Healthcare is complicated. AI and tech can improve it a lot. But integrating AI and tech into the current system is messy. Even if you can sort the technical integration, the really hard bit is the change management: using the new tech to it's full, which requires a change in daily working.</p>
+                <p>Let's make a new healthcare provider, with exceptional systems harnessing tech from day one, without compromising the human touch. Build the processes around the tech, AI, physical space and medical professionals from the start.</p>
+                <p>We'll leverage AI to the maximum, increasingly so as it improves, leading to a medical service which can improve at the rate AI develops at (so, fast!)</p>
+                <p>We'll recruit people who are excited to work in this new way to reduce the change management problem. SpaceX for healthcare, dare we say?</p>
+                <p><a href="https://a16z.com/the-biggest-company-in-the-world/ ">a16z thought of it a few years ago</a> but perhap's we're the ones to do it?</p>
 
+            </section>
 
-        <section class="signup-section">
-            <h2>Get involved</h2>
-            <p>There's so much to collaborate on. I'd love to hear your thoughts on how we can make this future a reality /p>
+            <section class="signup-section">
+                <h2>Get involved</h2>
+                <p>There's so much to collaborate on. I'd love to hear your thoughts on how we can make this future a reality.</p>
 
-            <form action="https://api.web3forms.com/submit" method="POST">
-                <!-- Replace YOUR_ACCESS_KEY with your Web3Forms access key -->
-                <input type="hidden" name="access_key" value="09426465-42a5-469a-aea7-b8d18e57252c">
-                <input type="hidden" name="subject" value="New signup from healthcare site">
-                <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="09426465-42a5-469a-aea7-b8d18e57252c">
+                    <input type="hidden" name="subject" value="New signup from healthcare site">
+                    <input type="hidden" name="redirect" value="https://web3forms.com/success">
 
-                <input type="email" name="email" placeholder="Your email" required>
-                <textarea name="message" placeholder="What healthcare process would you rebuild from scratch? (optional)"></textarea>
-                <button type="submit">Get Updates</button>
-            </form>
-        </section>
+                    <input type="email" name="email" placeholder="Your email" required>
+                    <textarea name="message" placeholder="What healthcare process would you rebuild from scratch? (optional)"></textarea>
+                    <button type="submit">Get Updates</button>
+                </form>
+            </section>
+        </div>
 
-        <section class="about">
-            <h2>About the Founder</h2>
-            <p>Hi! I'm Adam :)</p>
-            <p>I'm a tech founder who spent over a decade in the civil service, trying to make the world better from inside government. Now I'm seeing if I can do it as a founder.</p>
-            <p>What makes us different from other healthcare startups? A track record in delivering exceptional software to make the public sector work better, across transport, finance, energy and social care.</p>
-            <p>Naturally, you can find me on <a href="https://www.linkedin.com/in/adam-bricknell-b25462144/">LinkedIn</a>.</p>
-        </section>
+        <!-- Getting Started Tab -->
+        <div id="getting-started" class="tab-content getting-started">
+            <section>
+                <p>The efficiencies stem from a whole new model of service provision. It's easier to make a new system if it can be smaller and more self-contained. So we wouldn't want to start with something huge like a hospital. The service we choose as the starting wedge should be smaller.</p>
+
+                <h3>The Process</h3>
+                <ol>
+                    <li>Decide which service to start with (e.g., private GP surgery)</li>
+                    <li>Design the service. It should be easy to replicate - a template or cookiecutter which can scale well</li>
+                    <li>Create one instance of the service, including buildings and equipment if needed</li>
+                    <li>Run the service: implement processes, hire staff, build software, acquire customers</li>
+                    <li>Replicate the service</li>
+                    <li>Repeat steps 2-5 for the next most attractive service</li>
+                    <li>Integrate systems across services</li>
+                    <li>Scale up across more systems. As expertise and reputation grows, consider larger systems which we wouldn't have been able to credibly approach early on (such as an entire hospital)</li>
+                    <li>Continue scaling and integrating, and create offers in other parts of the stack as needed (e.g., if/when to create our own insurance provider)</li>
+                </ol>
+
+                <h3>Selection Criteria</h3>
+                <p>Various factors influence the approach, including telehealth attractiveness. The idea for this company came from asking "what is healthcare for?" The answer: make sick people well, and stop well people getting sick. As our company evolves we may be able to better do this by creating a new class of service.</p>
+
+                <p>Criteria to select which service and country:</p>
+                <ul>
+                    <li>How self-contained the system can be (lots of interfaces makes it harder to change how it works)</li>
+                    <li>More efficiencies to be had with the AI-native approach, including other efficiencies this enables (e.g., telehealth)</li>
+                    <li>Big enough market (total TAM)</li>
+                    <li>Ease of getting started, due to regulations, etc.</li>
+                    <li>Ease of customer acquisition</li>
+                    <li>Ease of replicating instances of the service</li>
+                    <li>(For subsequent services) positive interactions with services we've already established</li>
+                </ul>
+
+                <div class="candidates-box">
+                    <p>Initial research suggests Dermatology, Occupational Health, and Private GPs as the best services meeting these criteria. More research is needed to narrow this down.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about" class="tab-content">
+            <section>
+                <p>Hi! I'm Adam :)</p>
+                <p>I'm a tech founder who spent over a decade in the civil service, trying to make the world better from inside government. Now I'm seeing if I can do it as a founder.</p>
+                <p>What makes us different from other healthcare startups? A track record in delivering exceptional software to make the public sector work better, across transport, finance, energy and social care.</p>
+                <p>Naturally, you can find me on <a href="https://www.linkedin.com/in/adam-bricknell-b25462144/">LinkedIn</a>.</p>
+            </section>
+        </div>
 
     </div>
+
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding content
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
